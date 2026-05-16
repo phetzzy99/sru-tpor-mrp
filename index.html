@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>การประชุม ทปอ.มรภ. ครั้งที่ 3(187)/2569 - มหาวิทยาลัยราชภัฏสุราษฎร์ธานี</title>
+    
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1e3a8a', // Dark blue
+                        secondary: '#0284c7', // Light sea blue
+                        accent: '#fbbf24', // Yellow/Gold
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(30, 58, 138, 0.8)), url('https://images.unsplash.com/photo-1537956965359-7573183d1f57?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform transition-all duration-300 translate-y-20 opacity-0 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-3">
+        <i class="fas fa-check-circle text-green-400"></i>
+        <span id="toast-message">กำลังดาวน์โหลดเอกสาร...</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-sm fixed w-full z-40 top-0 start-0 border-b border-gray-200 shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between p-4">
+            <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-bold text-xl">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div>
+                    <span class="self-center text-xl font-bold whitespace-nowrap text-primary">ทปอ.มรภ.</span>
+                    <p class="text-xs text-gray-500 hidden sm:block">ครั้งที่ 3(187)/2569</p>
+                </div>
+            </a>
+            <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+                <a href="#documents" class="text-white bg-primary hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 text-center transition-colors">
+                    <i class="fas fa-file-download mr-2"></i> เอกสารการประชุม
+                </a>
+                <button data-collapse-toggle="navbar-sticky" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200" aria-controls="navbar-sticky" aria-expanded="false" onclick="document.getElementById('navbar-sticky').classList.toggle('hidden')">
+                    <span class="sr-only">เปิดเมนู</span>
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-transparent">
+                    <li>
+                        <a href="#home" class="block py-2 px-3 text-primary bg-blue-100 rounded md:bg-transparent md:text-primary md:p-0 font-semibold" aria-current="page">หน้าแรก</a>
+                    </li>
+                    <li>
+                        <a href="#about" class="block py-2 px-3 text-gray-700 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary md:p-0 transition-colors">เกี่ยวกับงาน</a>
+                    </li>
+                    <li>
+                        <a href="#schedule" class="block py-2 px-3 text-gray-700 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary md:p-0 transition-colors">กำหนดการ</a>
+                    </li>
+                    <li>
+                        <a href="#location" class="block py-2 px-3 text-gray-700 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary md:p-0 transition-colors">สถานที่</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-bg relative pt-32 pb-20 lg:pt-48 lg:pb-32 flex items-center min-h-[80vh]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-block mb-4 px-4 py-1 rounded-full bg-accent text-primary font-semibold text-sm tracking-wider uppercase">
+                18-19 พฤษภาคม 2569 <!-- วันที่สมมติ -->
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 drop-shadow-lg">
+                การประชุมอธิการบดี<br>
+                <span class="text-accent">มหาวิทยาลัยราชภัฏแห่งประเทศไทย (ทปอ.มรภ.)</span>
+            </h1>
+            <p class="mt-4 text-xl sm:text-2xl text-gray-200 max-w-3xl mx-auto font-light drop-shadow">
+                ครั้งที่ 3(187)/2569
+            </p>
+            <p class="mt-4 text-lg text-gray-300 max-w-3xl mx-auto font-light mb-10">
+                ณ วิทยาลัยสหวิทยาการ เกาะสมุย มหาวิทยาลัยราชภัฏสุราษฎร์ธานี
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#documents" class="px-8 py-3 rounded-full bg-primary text-white font-medium hover:bg-blue-800 transition-colors shadow-lg flex items-center justify-center">
+                    <i class="fas fa-folder-open mr-2"></i> เอกสารและรูปภาพ
+                </a>
+                <a href="#location" class="px-8 py-3 rounded-full bg-white/20 text-white font-medium hover:bg-white/30 backdrop-blur-md transition-colors shadow-lg flex items-center justify-center border border-white/30">
+                    <i class="fas fa-map-marker-alt mr-2"></i> ข้อมูลสถานที่จัดงาน
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Welcome / About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1544256718-3baf2473214d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Koh Samui" class="rounded-2xl shadow-xl w-full h-auto object-cover aspect-video">
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold text-primary mb-6">ยินดีต้อนรับสู่เกาะสมุย</h2>
+                    <div class="w-16 h-1 bg-accent mb-6"></div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        มหาวิทยาลัยราชภัฏสุราษฎร์ธานี มีความยินดีเป็นอย่างยิ่งที่ได้เป็นเจ้าภาพจัดการประชุมอธิการบดีมหาวิทยาลัยราชภัฏแห่งประเทศไทย (ทปอ.มรภ.) ครั้งที่ 3(187)/2569 ณ วิทยาลัยสหวิทยาการ เกาะสมุย
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        การประชุมครั้งนี้มุ่งเน้นการขับเคลื่อนยุทธศาสตร์มหาวิทยาลัยราชภัฏเพื่อการพัฒนาท้องถิ่นอย่างยั่งยืน พร้อมทั้งเป็นเวทีในการแลกเปลี่ยนเรียนรู้และสร้างความร่วมมือเครือข่ายมหาวิทยาลัยราชภัฏทั้ง 38 แห่ง ท่ามกลางบรรยากาศที่สวยงามและเป็นธรรมชาติของเกาะสมุย
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-primary text-xl">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">ผู้เข้าร่วม</h4>
+                                <p class="text-sm text-gray-500">อธิการบดี 38 แห่ง</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-primary text-xl">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">ระยะเวลา</h4>
+                                <p class="text-sm text-gray-500">2 วัน 1 คืน</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documents Section -->
+    <section id="documents" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-primary mb-4">เอกสารการประชุม และรูปภาพการประชุม</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    ท่านสามารถดาวน์โหลดเอกสารประกอบการประชุม และเข้าชมประมวลภาพบรรยากาศการประชุมได้ที่นี่
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Block 1: เอกสารการประชุม -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 card-hover flex flex-col h-full items-center text-center">
+                    <div class="w-20 h-20 rounded-full bg-blue-50 text-primary flex items-center justify-center text-3xl mb-6">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <div class="mb-6 flex-grow">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">เอกสารการประชุม</h3>
+                        <p class="text-gray-500">ระเบียบวาระ รายงานการประชุม และเอกสารประกอบการประชุม ทปอ.มรภ. ครั้งที่ 3(187)/2569</p>
+                    </div>
+                    <div class="w-full mt-auto pt-6 border-t border-gray-100">
+                        <button onclick="downloadDoc('เอกสารการประชุมทั้งหมด')" class="w-full bg-primary hover:bg-blue-800 text-white font-medium py-3 px-4 rounded-xl transition-colors flex items-center justify-center gap-2">
+                            <i class="fas fa-download"></i> ดาวน์โหลดเอกสารทั้งหมด
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Block 2: รูปภาพการประชุม -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 card-hover flex flex-col h-full items-center text-center">
+                    <div class="w-20 h-20 rounded-full bg-pink-50 text-pink-500 flex items-center justify-center text-3xl mb-6">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <div class="mb-6 flex-grow">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">รูปภาพการประชุม</h3>
+                        <p class="text-gray-500">ประมวลภาพบรรยากาศการประชุมและกิจกรรมต่างๆ ตลอดทั้งงาน (ลิงก์ Google Drive)</p>
+                    </div>
+                    <div class="w-full mt-auto pt-6 border-t border-gray-100">
+                        <button onclick="downloadDoc('รูปภาพการประชุม')" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-medium py-3 px-4 rounded-xl transition-colors flex items-center justify-center gap-2">
+                            <i class="fas fa-external-link-alt"></i> เข้าชมแกลเลอรี่ภาพ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-primary mb-4">กำหนดการจัดงาน</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-gray-600">วันที่ 18-19 พฤษภาคม 2569 ณ วิทยาลัยสหวิทยาการ เกาะสมุย</p>
+            </div>
+
+            <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-300 before:to-transparent">
+                
+                <!-- Day 1 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-primary text-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl border border-gray-100 bg-white shadow-sm">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="font-bold text-primary text-lg">วันจันทร์ที่ 18 พฤษภาคม 2569</h4>
+                        </div>
+                        <ul class="text-sm text-gray-600 space-y-2 mt-3">
+                            <li class="flex gap-3"><span class="font-medium text-gray-800 min-w-[80px]">13:00 น.</span> คณะผู้บริหารเดินทางถึงเกาะสมุย และลงทะเบียนเข้าที่พัก</li>
+                            <li class="flex gap-3"><span class="font-medium text-gray-800 min-w-[80px]">16:00 น.</span> การประชุมกลุ่มย่อย (อธิการบดี)</li>
+                            <li class="flex gap-3"><span class="font-medium text-gray-800 min-w-[80px]">18:30 น.</span> งานเลี้ยงต้อนรับ (Welcome Dinner)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-secondary text-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl border border-gray-100 bg-white shadow-sm bg-blue-50/50">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="font-bold text-primary text-lg">วันอังคารที่ 19 พฤษภาคม 2569 (วันประชุมหลัก)</h4>
+                        </div>
+                        <ul class="text-sm text-gray-600 space-y-2 mt-3">
+                            <li class="flex gap-3"><span class="font-medium text-gray-800 min-w-[80px]">08:30 น.</span> ลงทะเบียนเข้าร่วมประชุม</li>
+                            <li class="flex gap-3"><span class="font-medium text-gray-800 min-w-[80px]">09:00 น.</span> พิธีเปิดการประชุม ทปอ.มรภ. ครั้งที่ 3(187)/2569</li>
+                            <li class="flex gap-3"><span class="font-medium text-gray-800 min-w-[80px]">09:30 น.</span> ดำเนินการประชุมตามระเบียบวาระ</li>
+                            <li class="flex gap-3"><span class="font-medium text-gray-800 min-w-[80px]">12:00 น.</span> พักรับประทานอาหารกลางวัน</li>
+                            <li class="flex gap-3"><span class="font-medium text-gray-800 min-w-[80px]">13:30 น.</span> ดำเนินการประชุม (ต่อ)</li>
+                            <li class="flex gap-3"><span class="font-medium text-gray-800 min-w-[80px]">16:30 น.</span> ปิดการประชุม</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-accent text-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow">
+                        <i class="fas fa-map"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl border border-gray-100 bg-white shadow-sm">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="font-bold text-primary text-lg">วันพฤหัสบดีที่ 27 สิงหาคม 2569</h4>
+                        </div>
+                        <ul class="text-sm text-gray-600 space-y-2 mt-3">
+                            <li class="flex gap-3"><span class="font-medium text-gray-800 min-w-[80px]">08:30 น.</span> ศึกษาดูงานศิลปวัฒนธรรมและการท่องเที่ยวชุมชนเกาะสมุย</li>
+                            <li class="flex gap-3"><span class="font-medium text-gray-800 min-w-[80px]">12:00 น.</span> รับประทานอาหารกลางวัน</li>
+                            <li class="flex gap-3"><span class="font-medium text-gray-800 min-w-[80px]">13:30 น.</span> เดินทางกลับโดยสวัสดิภาพ</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="mt-12 text-center">
+                <button onclick="downloadDoc('กำหนดการฉบับเต็ม')" class="inline-flex items-center justify-center px-6 py-3 border border-primary text-primary hover:bg-primary hover:text-white rounded-lg font-medium transition-colors">
+                    <i class="fas fa-download mr-2"></i> ดาวน์โหลดกำหนดการฉบับเต็ม (PDF)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-accent font-semibold tracking-wider uppercase text-sm mb-2 block">สถานที่จัดงาน</span>
+                    <h2 class="text-3xl font-bold mb-6">วิทยาลัยสหวิทยาการ เกาะสมุย<br>มหาวิทยาลัยราชภัฏสุราษฎร์ธานี</h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        ตั้งอยู่บนเกาะสมุย จังหวัดสุราษฎร์ธานี แวดล้อมด้วยธรรมชาติที่งดงามและสิ่งอำนวยความสะดวกที่ครบครัน เหมาะสำหรับการจัดการประชุมระดับชาติ พร้อมให้การต้อนรับผู้เข้าร่วมประชุมทุกท่านด้วยความอบอุ่น
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                <i class="fas fa-map-marker-alt text-accent"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-gray-200">ที่อยู่</h5>
+                                <p class="text-sm text-gray-400">เลขที่ 123 หมู่ 1 ตำบลบ่อผุด อำเภอเกาะสมุย จังหวัดสุราษฎร์ธานี 84320</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                <i class="fas fa-phone-alt text-accent"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-gray-200">ติดต่อสอบถาม (ฝ่ายจัดงาน)</h5>
+                                <p class="text-sm text-gray-400">077-913-333 หรือ 081-234-5678</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                <i class="fas fa-plane-arrival text-accent"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-gray-200">การเดินทาง</h5>
+                                <p class="text-sm text-gray-400">ห่างจากสนามบินสมุยประมาณ 15 นาที มีรถตู้รับ-ส่งตามจุดที่กำหนด</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="rounded-2xl overflow-hidden shadow-2xl h-[400px] bg-gray-800 relative group">
+                    <!-- Placeholder for Maps -->
+                    <img src="https://images.unsplash.com/photo-1583037189850-1921ae7c6c22?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Samui Aerial" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500">
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="bg-primary/90 backdrop-blur text-white px-6 py-3 rounded-full flex items-center gap-2 pointer-events-auto hover:bg-primary cursor-pointer transition-colors shadow-lg" onclick="showMapMessage()">
+                            <i class="fas fa-map-marked-alt"></i> เปิดแผนที่ Google Maps
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-12 border-t border-gray-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold">
+                            <i class="fas fa-university text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">ทปอ.มรภ.</span>
+                    </div>
+                    <p class="text-sm mb-4">
+                        การประชุมอธิการบดี มหาวิทยาลัยราชภัฏแห่งประเทศไทย ครั้งที่ 3(187)/2569<br>
+                        เจ้าภาพ: มหาวิทยาลัยราชภัฏสุราษฎร์ธานี
+                    </p>
+                </div>
+                <div class="col-span-1">
+                    <h4 class="text-white font-semibold mb-4">ลิงก์ด่วน</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-accent transition-colors">หน้าแรก</a></li>
+                        <li><a href="#documents" class="hover:text-accent transition-colors">เอกสารและรูปภาพ</a></li>
+                        <li><a href="#schedule" class="hover:text-accent transition-colors">กำหนดการ</a></li>
+                        <li><a href="#location" class="hover:text-accent transition-colors">สถานที่/ที่พัก</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-1">
+                    <h4 class="text-white font-semibold mb-4">ฝ่ายเลขาฯ ทปอ.มรภ.</h4>
+                    <p class="text-sm mb-2"><i class="fas fa-envelope mr-2"></i> cupt-rajabhat@example.ac.th</p>
+                    <p class="text-sm"><i class="fas fa-globe mr-2"></i> www.rajabhat.ac.th</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-sm text-center">
+                <p>&copy; 2569 มหาวิทยาลัยราชภัฏสุราษฎร์ธานี (Suratthani Rajabhat University). สงวนลิขสิทธิ์.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-md');
+                nav.classList.replace('bg-white/95', 'bg-white');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.replace('bg-white', 'bg-white/95');
+            }
+        });
+
+        // Toast notification system
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const icon = toast.querySelector('i');
+            
+            toastMsg.textContent = message;
+            
+            if (isError) {
+                icon.className = 'fas fa-exclamation-circle text-red-400';
+            } else {
+                icon.className = 'fas fa-check-circle text-green-400';
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Mock download function
+        function downloadDoc(docName) {
+            showToast(`เริ่มดาวน์โหลด: ${docName}`);
+            // ในระบบจริง จะใช้ window.location.href = 'url_to_file' หรือ target="_blank"
+        }
+
+        // Check password for protected document
+        function checkPasswordAndDownload() {
+            const input = document.querySelector('input[type="password"]');
+            if (input.value === '') {
+                showToast('กรุณาระบุรหัสผ่านเพื่อเข้าถึงเอกสาร', true);
+            } else if (input.value === '1234') { // รหัสผ่านจำลอง
+                showToast('รหัสผ่านถูกต้อง กำลังดาวน์โหลดเอกสาร...');
+                input.value = '';
+            } else {
+                showToast('รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่', true);
+            }
+        }
+
+        function showMapMessage() {
+            showToast('กำลังเปิดแผนที่นำทางไปยัง วิทยาลัยสหวิทยาการ เกาะสมุย...');
+        }
+    </script>
+</body>
+</html>
